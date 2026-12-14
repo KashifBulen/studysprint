@@ -30,3 +30,18 @@ export async function queryDecksByOwner(ownerId: string): Promise<Deck[]> {
 
   return (data ?? []) as Deck[];
 }
+
+export async function getDeckById(deckId: string): Promise<Deck | null> {
+  const supabase = createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("decks")
+    .select("id, owner_id, title, created_at")
+    .eq("id", deckId)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data as Deck | null) ?? null;
+}
