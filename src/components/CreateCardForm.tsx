@@ -23,43 +23,49 @@ export function CreateCardForm({ deckId }: { deckId: string }) {
   );
 
   return (
-    <form key={formKey} action={formAction} className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">Front (question)</span>
+    <form
+      key={formKey}
+      action={formAction}
+      className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm"
+    >
+      <label className="flex flex-col gap-1.5 text-sm">
+        <span className="font-medium text-foreground">Front (question)</span>
         <input
           name="front"
           type="text"
           autoComplete="off"
-          className="rounded border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900"
+          aria-invalid={state.fieldErrors.front ? true : undefined}
+          className="rounded-xl border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-accent"
           placeholder="e.g. What is mitosis?"
           disabled={pending}
         />
         {state.fieldErrors.front ? (
-          <span className="text-sm text-red-600" role="alert">
+          <span className="text-sm text-danger" role="alert">
             {state.fieldErrors.front}
           </span>
         ) : null}
       </label>
 
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">Back (answer)</span>
+      <label className="flex flex-col gap-1.5 text-sm">
+        <span className="font-medium text-foreground">Back (answer)</span>
         <input
           name="back"
           type="text"
           autoComplete="off"
-          className="rounded border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900"
+          aria-invalid={state.fieldErrors.back ? true : undefined}
+          className="rounded-xl border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-accent"
           placeholder="e.g. Cell division"
           disabled={pending}
         />
         {state.fieldErrors.back ? (
-          <span className="text-sm text-red-600" role="alert">
+          <span className="text-sm text-danger" role="alert">
             {state.fieldErrors.back}
           </span>
         ) : null}
       </label>
 
       {state.error && !state.fieldErrors.front && !state.fieldErrors.back ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm text-danger" role="alert">
           {state.error}
         </p>
       ) : null}
@@ -67,7 +73,7 @@ export function CreateCardForm({ deckId }: { deckId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+        className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
         {pending ? "Saving…" : "Add card"}
       </button>

@@ -12,12 +12,12 @@ async function DeckSection() {
   return (
     <>
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Create a deck</h2>
+        <h2 className="text-base font-semibold text-foreground">Create a deck</h2>
         <CreateDeckForm />
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Your decks</h2>
+        <h2 className="text-base font-semibold text-foreground">Your decks</h2>
         <DeckList decks={decks} />
       </section>
     </>
@@ -26,13 +26,20 @@ async function DeckSection() {
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-8 px-4 py-10">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">StudySprint</h1>
-        <p className="text-sm text-zinc-600">Your decks for this browser.</p>
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-8 px-4 py-8 sm:py-12">
+      <header className="flex flex-col gap-2">
+        <p className="text-sm font-medium text-accent">StudySprint</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground">
+          Your decks
+        </h1>
+        <p className="text-sm text-muted">
+          Build flashcards and study with Leitner boxes — saved in this browser.
+        </p>
       </header>
 
-      <Suspense fallback={<p className="text-sm text-zinc-600">Loading decks…</p>}>
+      <Suspense
+        fallback={<p className="text-sm text-muted">Loading decks…</p>}
+      >
         <DeckSection />
       </Suspense>
     </main>

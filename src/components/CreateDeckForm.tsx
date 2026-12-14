@@ -15,27 +15,31 @@ export function CreateDeckForm() {
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">Deck title</span>
+    <form
+      action={formAction}
+      className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm"
+    >
+      <label className="flex flex-col gap-1.5 text-sm">
+        <span className="font-medium text-foreground">Deck title</span>
         <input
           name="title"
           type="text"
           autoComplete="off"
-          className="rounded border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900"
+          aria-invalid={state.error ? true : undefined}
+          className="rounded-xl border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-accent"
           placeholder="e.g. Biology midterm"
           disabled={pending}
         />
       </label>
       {state.error ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm text-danger" role="alert">
           {state.error}
         </p>
       ) : null}
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+        className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
         {pending ? "Creating…" : "Create deck"}
       </button>

@@ -33,12 +33,12 @@ export function DeleteCardButton({
         type="button"
         onClick={onDelete}
         disabled={pending}
-        className="text-sm text-red-600 underline-offset-2 hover:underline disabled:opacity-60"
+        className="rounded-lg px-2 py-1 text-sm font-medium text-danger transition-colors hover:bg-danger-soft disabled:opacity-60"
       >
         {pending ? "Deleting…" : "Delete"}
       </button>
       {error ? (
-        <span className="text-sm text-red-600" role="alert">
+        <span className="text-sm text-danger" role="alert">
           {error}
         </span>
       ) : null}

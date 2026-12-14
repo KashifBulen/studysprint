@@ -31,38 +31,40 @@ async function StudyContent({
         <header className="flex flex-col gap-2">
           <Link
             href={`/decks/${deck.id}`}
-            className="text-sm text-zinc-600 underline-offset-2 hover:underline"
+            className="w-fit text-sm text-muted underline-offset-2 hover:text-foreground hover:underline"
           >
             ← Back to deck
           </Link>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Study · {deck.title}
           </h1>
         </header>
-        <p className="text-sm text-zinc-600">
-          This deck has no cards yet.{" "}
-          <Link
-            href={`/decks/${deck.id}`}
-            className="underline underline-offset-2"
-          >
-            Add cards
-          </Link>{" "}
-          to start studying.
-        </p>
+        <div className="rounded-2xl border border-dashed border-border bg-surface/70 px-4 py-8 text-center">
+          <p className="text-sm text-muted">
+            This deck has no cards yet.{" "}
+            <Link
+              href={`/decks/${deck.id}`}
+              className="font-medium text-accent underline-offset-2 hover:underline"
+            >
+              Add cards
+            </Link>{" "}
+            to start studying.
+          </p>
+        </div>
       </>
     );
   }
 
   return (
     <>
-      <header className="flex flex-col gap-2">
+      <header className="mx-auto flex w-full max-w-md flex-col gap-2">
         <Link
           href={`/decks/${deck.id}`}
-          className="text-sm text-zinc-600 underline-offset-2 hover:underline"
+          className="w-fit text-sm text-muted underline-offset-2 hover:text-foreground hover:underline"
         >
           ← Back to deck
         </Link>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
           Study · {deck.title}
         </h1>
       </header>
@@ -76,9 +78,9 @@ export default function StudyPage({
   params,
 }: PageProps<"/decks/[id]/study">) {
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-8 px-4 py-10">
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 px-4 py-8 sm:py-12">
       <Suspense
-        fallback={<p className="text-sm text-zinc-600">Loading study…</p>}
+        fallback={<p className="text-sm text-muted">Loading study…</p>}
       >
         <StudyContent params={params} />
       </Suspense>

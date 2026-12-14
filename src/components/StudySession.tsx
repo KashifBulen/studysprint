@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { gradeCardAction } from "@/app/actions/study";
+import { StudyCard } from "@/components/StudyCard";
 import type { Card } from "@/lib/cards/types";
 import { buildStudyQueue } from "@/lib/study/queue";
 
@@ -56,36 +57,42 @@ export function StudySession({
 
   if (total === 0) {
     return (
-      <p className="text-sm text-zinc-600">
-        No cards to study.{" "}
-        <Link
-          href={`/decks/${deckId}`}
-          className="underline underline-offset-2"
-        >
-          Add cards
-        </Link>{" "}
-        first.
-      </p>
+      <div className="rounded-2xl border border-dashed border-border bg-surface/70 px-4 py-8 text-center">
+        <p className="text-sm text-muted">
+          No cards to study.{" "}
+          <Link
+            href={`/decks/${deckId}`}
+            className="font-medium text-accent underline-offset-2 hover:underline"
+          >
+            Add cards
+          </Link>{" "}
+          first.
+        </p>
+      </div>
     );
   }
 
   if (done) {
     return (
-      <section className="flex flex-col gap-4">
-        <h2 className="text-lg font-medium">Session summary</h2>
-        <p className="text-sm text-zinc-700">
-          Correct: {correct} · Missed: {wrong}
-        </p>
-        <div className="flex flex-wrap gap-3">
+      <section className="mx-auto flex w-full max-w-md flex-col gap-5 rounded-2xl border border-border bg-surface p-5 shadow-sm">
+        <div>
+          <h2 className="text-xl font-semibold text-foreground">
+            Session complete
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            Correct: {correct} · Missed: {wrong}
+          </p>
+        </div>
+        <div className="flex flex-col gap-2 sm:flex-row">
           <Link
             href={`/decks/${deckId}`}
-            className="rounded border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900"
+            className="inline-flex flex-1 items-center justify-center rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground"
           >
             Back to deck
           </Link>
           <a
             href={`/decks/${deckId}/study`}
-            className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
+            className="inline-flex flex-1 items-center justify-center rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
           >
             Study again
           </a>
@@ -94,30 +101,29 @@ export function StudySession({
     );
   }
 
+  const progress = ((index + 1) / total) * 100;
+
   return (
-    <section className="flex flex-col gap-4">
-      <p className="text-sm text-zinc-600">
-        Card {index + 1} of {total}
-      </p>
-
-      <div className="rounded border border-zinc-200 bg-white px-4 py-6">
-        <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-          Front
-        </p>
-        <p className="mt-2 text-lg font-medium text-zinc-900">{card.front}</p>
-
-        {revealed ? (
-          <>
-            <p className="mt-6 text-xs font-medium uppercase tracking-wide text-zinc-500">
-              Back
-            </p>
-            <p className="mt-2 text-base text-zinc-800">{card.back}</p>
-          </>
-        ) : null}
+    <section className="mx-auto flex w-full max-w-md flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between text-sm text-muted">
+          <span>
+            Card {index + 1} of {total}
+          </span>
+          <span>Box {card.box}</span>
+        </div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-border">
+          <div
+            className="h-full rounded-full bg-accent transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
 
+      <StudyCard front={card.front} back={card.back} revealed={revealed} />
+
       {error ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm text-danger" role="alert">
           {error}
         </p>
       ) : null}
@@ -126,17 +132,17 @@ export function StudySession({
         <button
           type="button"
           onClick={() => setRevealed(true)}
-          className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
+          className="w-full rounded-xl bg-accent px-4 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
         >
           Reveal
         </button>
       ) : (
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <button
             type="button"
             disabled={pending}
             onClick={() => grade("correct")}
-            className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+            className="rounded-xl bg-accent px-4 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
           >
             Got it
           </button>
@@ -144,7 +150,7 @@ export function StudySession({
             type="button"
             disabled={pending}
             onClick={() => grade("wrong")}
-            className="rounded border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 disabled:opacity-60"
+            className="rounded-xl border border-border bg-surface px-4 py-3.5 text-base font-semibold text-foreground disabled:opacity-60"
           >
             Missed it
           </button>
