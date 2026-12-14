@@ -31,6 +31,8 @@ export type CardUpdate = (
   fields: CardUpdateFields,
 ) => Promise<Card>;
 
+export type CardBoxUpdate = (cardId: string, box: number) => Promise<Card>;
+
 export type CardRemove = (cardId: string) => Promise<void>;
 
 export type GetOwnedCard = (

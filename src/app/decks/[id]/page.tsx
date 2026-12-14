@@ -39,6 +39,18 @@ async function DeckContent({
         <p className="text-sm text-zinc-600">
           {cards.length === 1 ? "1 card" : `${cards.length} cards`}
         </p>
+        {cards.length === 0 ? (
+          <p className="text-sm text-zinc-600">
+            Study is unavailable until you add cards.
+          </p>
+        ) : (
+          <Link
+            href={`/decks/${deck.id}/study`}
+            className="inline-flex w-fit rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
+          >
+            Study
+          </Link>
+        )}
       </header>
 
       <section className="flex flex-col gap-3">

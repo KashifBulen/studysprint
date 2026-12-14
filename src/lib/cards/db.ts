@@ -42,6 +42,25 @@ export async function updateCardRow(
   return data as Card;
 }
 
+export async function updateCardBox(
+  cardId: string,
+  box: number,
+): Promise<Card> {
+  const supabase = createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("cards")
+    .update({ box })
+    .eq("id", cardId)
+    .select(CARD_COLUMNS)
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data as Card;
+}
+
 export async function deleteCardRow(cardId: string): Promise<void> {
   const supabase = createSupabaseServerClient();
   const { error } = await supabase.from("cards").delete().eq("id", cardId);
